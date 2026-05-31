@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Soft Space</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:Poppins;
+background:linear-gradient(180deg,#FFF8F3,#F5F7FF);
+}
+
+/* NAME SCREEN */
+#nameScreen{
+position:fixed;
+inset:0;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#FFD6C2,#D9D4FF);
+}
+
+.nameBox{
+background:white;
+padding:25px;
+border-radius:20px;
+width:90%;
+max-width:320px;
+text-align:center;
+}
+
+.nameBox input{
+width:100%;
+padding:12px;
+margin-top:10px;
+border-radius:12px;
+border:none;
+background:#F3F3F3;
+}
+
+.nameBox button{
+margin-top:10px;
+width:100%;
+padding:12px;
+border:none;
+border-radius:12px;
+background:#FF7F9D;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* APP */
+#app{
+display:none;
+min-height:100vh;
+padding:15px;
+}
+
+/* TOP CARDS */
+.sidebar{
+display:flex;
+gap:10px;
+margin-bottom:15px;
+}
+
+.card{
+flex:1;
+padding:12px;
+border-radius:15px;
+text-align:center;
+cursor:pointer;
+font-weight:600;
+}
+
+.pink{background:#FFD6E0;}
+.blue{background:#DFF3FF;}
+.purple{background:#E8E3FF;}
+
+/* MAIN */
+.main{
+background:white;
+border-radius:20px;
+padding:15px;
+min-height:70vh;
+box-shadow:0 8px 20px rgba(0,0,0,0.05);
+}
+
+/* RISK BOX */
+.level{
+padding:10px;
+margin-bottom:10px;
+border-radius:12px;
+font-weight:600;
+background:#F2F2F2;
+}
+
+/* SECTIONS */
+.section{display:none;}
+.section.active{display:block;}
+
+/* CHAT */
+#chat{min-height:300px;}
+
+.msg{margin:10px 0;}
+.user{text-align:right;}
+
+.bubble{
+display:inline-block;
+padding:10px 14px;
+border-radius:15px;
+max-width:80%;
+}
+
+.user .bubble{background:#FFD6E0;}
+.ai .bubble{background:#DFF3FF;}
+
+/* INPUT */
+.inputBox{
+display:flex;
+gap:8px;
+margin-top:10px;
+}
+
+input{
+flex:1;
+padding:12px;
+border:none;
+border-radius:12px;
+background:#F2F2F2;
+}
+
+button{
+padding:12px 14px;
+border:none;
+border-radius:12px;
+background:#FF7F9D;
+color:white;
+cursor:pointer;
+}
+
+/* SOS */
+.overlay{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.5);
+display:none;
+justify-content:center;
+align-items:center;
+padding:15px;
+z-index:9999;
+}
+
+.overlayBox{
+background:white;
+padding:20px;
+border-radius:20px;
+width:100%;
+max-width:340px;
+}
+
+.overlayBox button{
+width:100%;
+margin-top:10px;
+}
+
+.closeBtn{background:#FF4D6D;}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAME -->
+<div id="nameScreen">
+<div class="nameBox">
+<h2>Soft Space 💗</h2>
+<input id="nameInput" placeholder="Enter name">
+<button onclick="startApp()">Enter</button>
+</div>
+</div>
+
+<!-- APP -->
+<div id="app">
+
+<div class="sidebar">
+<div class="card pink" onclick="show('talk')">💬 Talk</div>
+<div class="card blue" onclick="show('calm')">🌿 Calm</div>
+<div class="card purple" onclick="openSOS()">🛡 SOS</div>
+</div>
+
+<div class="main">
+
+<!-- RISK DISPLAY -->
+<div class="level" id="riskLevel">
+Concern Level: LOW
+</div>
+
+<div id="talk" class="section active">
+<h2 id="welcome"></h2>
+
+<div id="chat"></div>
+
+<div class="inputBox">
+<input id="msg" placeholder="talk to me...">
+<button onclick="send()">➤</button>
+</div>
+</div>
+
+<div id="calm" class="section">
+<h2>🌿 Calm Space</h2>
+
+<p><b>You are safe here.</b> Take your time. Breathe slowly.</p>
+
+<ul>
+<li>🫁 4-7-8 Breathing: Inhale 4s, hold 7s, exhale 8s</li>
+<li>🌍 Grounding: Name 5 things you see, 4 feel, 3 hear, 2 smell, 1 taste</li>
+<li>💧 Drink water slowly and relax your shoulders</li>
+<li>🧠 Remind yourself: “I am safe in this moment”</li>
+</ul>
+
+<br>
+
+<p><b>💗 Emotional Support</b></p>
+<p>
+You are not alone. What you are feeling is valid.
+Take things one step at a time — you don’t have to solve everything today.
+</p>
+
+<p>
+If things feel heavy, you can always go to SOS or talk to someone you trust.
+</p>
+
+</div>
+
+</div>
+</div>
+
+<!-- SOS -->
+<div class="overlay" id="sosOverlay">
+<div class="overlayBox">
+
+<div id="sosHome">
+<h2>🛡 SOS Help</h2>
+
+<button onclick="openPage('talkHelp')">📞 Talk to Someone</button>
+<button onclick="openPage('locationHelp')">📍 Find Help</button>
+<button onclick="closeSOS()">Close</button>
+</div>
+
+<div id="talkHelp" style="display:none;">
+<h3>📞 Talk to Someone Now</h3>
+
+<p>
+If you are feeling overwhelmed or unsafe, you don’t have to deal with it alone.
+</p>
+
+<ul>
+<li>A trusted adult or family member</li>
+<li>A teacher or school counsellor</li>
+<li>Local emergency services (119 / 911)</li>
+</ul>
+
+<p>
+Talking to someone can help you feel supported and less alone.
+You deserve help and care.
+</p>
+
+<button onclick="backHome()">⬅ Back</button>
+</div>
+
+<div id="locationHelp" style="display:none;">
+<h3>📍 Find Help Near You</h3>
+
+<p>
+Enter your location or parish to see support options.
+</p>
+
+<input id="locationInput" placeholder="Enter your location or parish">
+<button onclick="findServices()">Search</button>
+
+<div id="results" style="margin-top:10px;"></div>
+
+<p>
+Support services may include hospitals, counsellors, and community support centres.
+</p>
+
+<button onclick="backHome()">⬅ Back</button>
+</div>
+
+</div>
+</div>
+
+<script>
+
+let lastReply = "";
+
+/* START */
+function startApp(){
+let name=document.getElementById("nameInput").value.trim();
+if(!name) return;
+
+document.getElementById("nameScreen").style.display="none";
+document.getElementById("app").style.display="block";
+
+document.getElementById("welcome").innerText="Welcome, "+name+" ✨";
+}
+
+/* NAV */
+function show(page){
+document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+document.getElementById(page).classList.add("active");
+}
+
+/* RISK */
+function detectRisk(text){
+
+let t=text.toLowerCase();
+
+if(t.includes("kill myself")||t.includes("suicide")||t.includes("end it")||t.includes("hurt myself")){
+return "high";
+}
+
+if(t.includes("stress")||t.includes("cry")||t.includes("overwhelmed")||t.includes("hopeless")){
+return "medium";
+}
+
+return "low";
+}
+
+/* SMART AI */
+function smartReply(text){
+
+let risk = detectRisk(text);
+
+/* HIGH */
+if(risk==="high"){
+return `
+I’m really concerned about what you’re saying 💛
+
+Call 119 / 911 or talk to someone you trust.
+
+I can stay with you.
+
+<br><br>
+<button onclick="openSOS()">Open SOS Help</button>
+`;
+}
+
+/* MEDIUM */
+if(risk==="medium"){
+return `
+That sounds really heavy right now.
+
+You’re not alone. Want to talk more?
+`;
+}
+
+/* LOW */
+let replies=[
+"I hear you 💛",
+"I'm listening.",
+"Tell me more.",
+"I'm here with you."
+];
+
+return replies[Math.floor(Math.random()*replies.length)];
+}
+
+/* CHAT */
+function send(){
+
+let input=document.getElementById("msg");
+let text=input.value.trim();
+if(!text) return;
+
+/* UPDATE RISK UI */
+let risk = detectRisk(text);
+document.getElementById("riskLevel").innerText =
+"Concern Level: " + risk.toUpperCase();
+
+document.getElementById("chat").innerHTML+=
+`<div class="msg user"><div class="bubble">${text}</div></div>`;
+
+setTimeout(()=>{
+document.getElementById("chat").innerHTML+=
+`<div class="msg ai"><div class="bubble">${smartReply(text)}</div></div>`;
+},500);
+
+input.value="";
+}
+
+/* SOS */
+function openSOS(){
+document.getElementById("sosOverlay").style.display="flex";
+}
+
+function closeSOS(){
+document.getElementById("sosOverlay").style.display="none";
+backHome();
+}
+
+function openPage(page){
+
+document.getElementById("sosHome").style.display="none";
+document.getElementById("talkHelp").style.display="none";
+document.getElementById("locationHelp").style.display="none";
+
+document.getElementById(page).style.display="block";
+}
+
+function backHome(){
+document.getElementById("sosHome").style.display="block";
+document.getElementById("talkHelp").style.display="none";
+document.getElementById("locationHelp").style.display="none";
+}
+
+/* LOCATION */
+function findServices(){
+
+let loc=document.getElementById("locationInput").value;
+
+document.getElementById("results").innerHTML=
+`Support services near ${loc}:<br>
+• Clinic / Hospital<br>
+• Counsellor<br>
+• Emergency 119 / 911`;
+}
+
+</script>
+
+</body>
+</html>
